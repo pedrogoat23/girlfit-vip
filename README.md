@@ -1,0 +1,7 @@
+# GirlFit · Lista VIP
+
+Página da bio: https://pedrogoat23.github.io/girlfit-vip/
+
+- Página estática (`index.html`), sem build. Links do TikTok/Instagram ficam no `CONFIG`, no topo do `<script>`.
+- Salva na tabela `lista_vip` do Supabase do GirlFit pela função `entrar_lista_vip` (só insere). SQL em `supabase/lista_vip.sql`.
+- A chave da página é a publishable (pública). Nenhuma chave secreta aqui.
