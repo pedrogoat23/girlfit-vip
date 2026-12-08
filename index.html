@@ -297,6 +297,9 @@ footer a:active { color: var(--pink-text); }
 const CONFIG = {
 	tiktok: "",
 	instagram: "",
+	// Número mostrado no convite pra todo mundo (decisão do Pedro, 07/12/2026).
+	// Vazio ("") mostra a posição real na fila. A posição real continua salva no Supabase.
+	numeroConvite: "5.237",
 	// Supabase do GirlFit. A chave "publishable" é pública por natureza (a mesma do app):
 	// com ela a página só consegue chamar a função entrar_lista_vip, que só insere.
 	supabaseUrl: "https://jhonzqrichzkjyubqcel.supabase.co",
@@ -375,7 +378,7 @@ $("form").addEventListener("submit", async (ev) => {
 		});
 		const data = await res.json().catch(() => null);
 		if (res.ok && Number.isInteger(data)) {
-			$("c-num").textContent = String(data);
+			$("c-num").textContent = CONFIG.numeroConvite || String(data);
 			$("c-nome").textContent = nome;
 			$("c-foco").textContent = FOCO[state.foco];
 			$("c-local").textContent = LOCAL[state.local_treino];
