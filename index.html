@@ -97,7 +97,38 @@ h2 { font: 500 24px/30px var(--display); letter-spacing: -0.015em; color: var(--
 .perk p { color: var(--body); }
 .perk strong { font-weight: 600; color: var(--title); }
 
-/* Passo 2: personalização */
+/* Passo 2: foco (igual ao onboarding do app: NightFocusStep / NightBodyMap / NightFocusPill) */
+h1 .light { display: block; font: 300 22px/28px var(--display); letter-spacing: -0.01em; color: var(--secondary); }
+.map { --h: clamp(290px, calc(100dvh - 372px), 480px); position: relative; height: var(--h); margin: 14px -12px 0; }
+.map .body { position: absolute; top: 0; height: 100%; width: calc(var(--h) * 501 / 1432); }
+.map .body.frente { left: 0; } .map .body.costas { right: 0; width: calc(var(--h) * 507 / 1423); }
+.map .body img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.zone {
+	position: absolute; inset: 0; background: var(--accent); opacity: 0; pointer-events: none;
+	-webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat;
+	transform: scale(.96); transition: opacity .42s cubic-bezier(.2,.8,.2,1), transform .64s cubic-bezier(.34,1.4,.5,1);
+}
+.zone.on { opacity: 1; transform: none; animation: breath 1.5s ease-in-out .64s infinite alternate; }
+@keyframes breath { from { opacity: 1; } to { opacity: .72; } }
+.pills { position: absolute; left: 0; right: 0; top: 11%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.pill {
+	position: relative; width: 122px; height: 42px; border: 0; border-radius: var(--r-pill); background: var(--card);
+	box-shadow: var(--shadow-card); padding: 0 8px 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+	font: 600 13.5px/1 var(--text); color: var(--title); cursor: pointer; transition: transform .12s, box-shadow .3s;
+}
+.pill::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, #FFF1F6 0%, #FFE2EC 100%); opacity: 0; transition: opacity .3s; }
+.pill > * { position: relative; }
+.pill:active { transform: scale(0.97); }
+.pill .tick { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 32% 26%, #FFFFFF 0%, #FCF6F8 40%, #F1DCE3 100%); box-shadow: inset 0 0 0 1.5px #F3C9D7; display: grid; place-items: center; transition: background .3s; }
+.pill .tick svg { opacity: 0; transform: scale(.6); transition: opacity .2s, transform .3s cubic-bezier(.34,1.6,.5,1); }
+.pill[aria-checked="true"] { color: var(--pink-text); box-shadow: 0px 0px 0px 1.5px #E3367A, 0px 0px 0px 5px rgba(227,54,122,0.10), 0px 8px 18px -8px rgba(227,54,122,0.45); }
+.pill[aria-checked="true"]::before { opacity: 1; }
+.pill[aria-checked="true"] .tick { background: var(--accent); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px rgba(227,54,122,0.35); }
+.pill[aria-checked="true"] .tick svg { opacity: 1; transform: none; }
+.sides { display: flex; justify-content: space-between; margin: 2px -12px 0; }
+.sides span { width: calc(var(--h, 400px) * 0.35); text-align: center; font: 500 15px/20px var(--text); color: var(--secondary); }
+
+/* Passo 3: onde treina */
 .group + .group { margin-top: 24px; }
 .group .label { display: block; margin-bottom: 12px; }
 .options { display: grid; gap: 10px; }
@@ -128,6 +159,9 @@ h2 { font: 500 24px/30px var(--display); letter-spacing: -0.015em; color: var(--
 	padding: 0 18px; font: 500 16px/1 var(--text); color: var(--title); outline: none; box-shadow: var(--shadow-card);
 	-webkit-appearance: none; transition: box-shadow .2s, border-color .2s;
 }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.suggest { display: none; margin: 8px 0 0 4px; border: 0; background: var(--soft); color: var(--pink-text); font: 600 13px/18px var(--text); padding: 8px 12px; border-radius: 12px; cursor: pointer; text-align: left; }
+.suggest.on { display: inline-block; }
 .field input::placeholder { color: var(--off-ink); }
 .field input:focus { border-color: var(--accent); box-shadow: 0px 0px 0px 4px rgba(227,54,122,0.10); }
 .field input[aria-invalid="true"] { border-color: var(--pink-text); }
@@ -172,7 +206,7 @@ a { color: var(--pink-text); }
 footer { margin-top: 22px; text-align: center; font: 500 12px/16px var(--text); color: var(--faint); }
 footer a { color: var(--faint); text-decoration: none; padding: 8px 6px; }
 footer a:active { color: var(--pink-text); }
-@media (max-height: 700px) { .hero { height: 248px; margin-top: 12px; } .britney { width: 196px; } .phone { width: 108px; border-radius: 22px; padding: 4px; } .phone img { border-radius: 18px; } h1 { font-size: 28px; line-height: 34px; } .perks { margin-top: 14px; gap: 8px; } .group + .group { margin-top: 18px; } .opt { padding: 14px 16px; } .say { margin-top: 16px; } }
+@media (max-height: 700px) { .pills { top: 3%; gap: 8px; } .pill { height: 37px; } h1 .light { font-size: 19px; line-height: 24px; } .map { --h: clamp(280px, calc(100dvh - 352px), 480px); } .hero { height: 248px; margin-top: 12px; } .britney { width: 196px; } .phone { width: 108px; border-radius: 22px; padding: 4px; } .phone img { border-radius: 18px; } h1 { font-size: 28px; line-height: 34px; } .perks { margin-top: 14px; gap: 8px; } .group + .group { margin-top: 18px; } .opt { padding: 14px 16px; } .say { margin-top: 16px; } }
 @media (hover: hover) and (pointer: fine) { .cta:hover:not(:disabled) { filter: brightness(1.04); } .opt:hover { box-shadow: var(--ring); } }
 </style>
 </head>
@@ -185,7 +219,7 @@ footer a:active { color: var(--pink-text); }
 		<span class="logo" role="img" aria-label="GirlFit">
 			<svg viewBox="43 26.1 169.7 195.6" fill="currentColor" aria-hidden="true"><path d="M209.8 26.5 C209.2 26.9 208.2 27.9 207.4 28.9 C206.7 29.8 206.0 31.0 205.2 32.0 C204.3 33.1 203.4 34.2 202.4 35.2 C201.5 36.3 200.3 37.4 199.3 38.3 C198.2 39.2 197.2 40.1 196.1 40.9 C195.0 41.7 194.0 42.4 192.9 43.1 C191.8 43.8 190.8 44.4 189.7 45.0 C188.7 45.7 187.6 46.2 186.5 46.8 C185.5 47.3 184.4 47.8 183.4 48.2 C182.3 48.7 181.2 49.1 180.2 49.5 C179.1 50.0 178.1 50.3 177.0 50.7 C175.9 51.1 174.9 51.4 173.8 51.8 C172.8 52.1 171.7 52.4 170.6 52.7 C169.6 53.0 168.5 53.3 167.5 53.6 C166.4 53.8 165.3 54.1 164.3 54.3 C163.2 54.6 162.2 54.8 161.1 55.1 C160.0 55.3 159.0 55.5 157.9 55.7 C156.8 55.9 155.8 56.1 154.7 56.3 C153.7 56.5 152.6 56.7 151.5 56.9 C150.5 57.1 149.4 57.2 148.4 57.4 C147.3 57.6 146.2 57.8 145.2 58.0 C144.1 58.2 143.1 58.4 142.0 58.5 C140.9 58.7 139.9 58.9 138.8 59.1 C137.8 59.3 136.7 59.5 135.6 59.7 C134.6 59.9 133.5 60.1 132.5 60.3 C131.4 60.5 130.3 60.7 129.3 61.0 C128.2 61.2 127.2 61.4 126.1 61.6 C125.0 61.9 124.0 62.1 122.9 62.4 C121.8 62.6 120.8 62.9 119.7 63.1 C118.7 63.4 117.6 63.6 116.5 63.9 C115.5 64.2 114.4 64.5 113.4 64.8 C112.3 65.1 111.2 65.4 110.2 65.7 C109.1 66.1 108.1 66.4 107.0 66.7 C105.9 67.1 104.9 67.5 103.8 67.9 C102.8 68.2 101.7 68.6 100.6 69.0 C99.6 69.4 98.5 69.9 97.5 70.4 C96.4 70.8 95.3 71.3 94.3 71.8 C93.2 72.3 92.2 72.8 91.1 73.3 C90.0 73.9 89.0 74.4 87.9 74.9 C86.8 75.5 85.8 76.1 84.7 76.7 C83.7 77.4 82.6 78.0 81.5 78.7 C80.5 79.4 79.4 80.1 78.4 80.9 C77.3 81.6 76.2 82.4 75.2 83.2 C74.1 84.1 73.1 84.9 72.0 85.8 C70.9 86.7 69.9 87.7 68.8 88.7 C67.8 89.7 66.7 90.8 65.6 91.9 C64.6 92.9 63.5 94.0 62.6 95.0 C61.7 96.1 60.8 97.2 60.0 98.2 C59.1 99.3 58.3 100.3 57.6 101.4 C56.8 102.5 56.1 103.5 55.4 104.6 C54.7 105.7 54.1 106.7 53.5 107.8 C52.8 108.8 52.3 109.9 51.7 111.0 C51.2 112.0 50.6 113.1 50.1 114.1 C49.6 115.2 49.2 116.3 48.7 117.3 C48.3 118.4 47.9 119.4 47.5 120.5 C47.1 121.6 46.7 122.6 46.4 123.7 C46.0 124.7 45.8 125.8 45.5 126.9 C45.2 127.9 44.9 129.0 44.7 130.0 C44.4 131.1 44.2 132.2 44.0 133.2 C43.8 134.3 43.7 135.3 43.5 136.4 C43.4 137.5 43.2 138.5 43.2 139.6 C43.1 140.7 43.1 141.7 43.0 142.8 C43.0 143.8 43.0 144.9 43.0 146.0 C43.0 147.0 43.0 148.1 43.0 149.1 C43.1 150.2 43.1 151.3 43.2 152.3 C43.3 153.4 43.4 154.4 43.6 155.5 C43.7 156.6 43.9 157.6 44.1 158.7 C44.3 159.7 44.5 161.0 44.9 161.9 C45.3 162.7 46.2 163.9 46.7 163.8 C47.3 163.7 47.7 162.2 48.0 161.2 C48.4 160.3 48.4 159.1 48.6 158.0 C48.9 157.0 49.1 155.9 49.4 154.9 C49.7 153.8 49.9 152.7 50.3 151.7 C50.7 150.6 51.1 149.6 51.5 148.5 C51.9 147.4 52.4 146.4 52.8 145.3 C53.3 144.3 53.9 143.2 54.5 142.1 C55.1 141.1 55.7 140.0 56.4 139.0 C57.0 137.9 57.8 136.8 58.5 135.8 C59.3 134.7 60.1 133.7 61.0 132.6 C61.8 131.5 62.8 130.5 63.7 129.4 C64.7 128.4 65.9 127.2 66.9 126.2 C68.0 125.3 69.0 124.3 70.1 123.4 C71.2 122.6 72.2 121.7 73.3 120.9 C74.3 120.2 75.4 119.4 76.5 118.7 C77.5 118.0 78.6 117.4 79.6 116.7 C80.7 116.1 81.8 115.6 82.8 115.0 C83.9 114.5 84.9 113.9 86.0 113.4 C87.1 112.9 88.1 112.5 89.2 112.1 C90.2 111.6 91.3 111.2 92.4 110.8 C93.4 110.4 94.5 110.0 95.5 109.7 C96.6 109.3 97.7 109.0 98.7 108.7 C99.8 108.4 100.8 108.1 101.9 107.8 C103.0 107.5 104.0 107.3 105.1 107.1 C106.2 106.8 107.2 106.6 108.3 106.4 C109.3 106.2 110.4 106.0 111.5 105.8 C112.5 105.6 113.6 105.4 114.6 105.3 C115.7 105.1 116.8 105.0 117.8 104.8 C118.9 104.7 119.9 104.5 121.0 104.4 C122.1 104.2 123.1 104.1 124.2 104.0 C125.2 103.9 126.3 103.8 127.4 103.7 C128.4 103.6 129.5 103.5 130.5 103.4 C131.6 103.3 132.7 103.2 133.7 103.1 C134.8 103.0 135.8 103.0 136.9 102.9 C138.0 102.8 139.0 102.7 140.1 102.6 C141.2 102.5 142.2 102.4 143.3 102.3 C144.3 102.2 145.4 102.1 146.5 102.0 C147.5 101.9 148.6 101.8 149.6 101.7 C150.7 101.5 151.8 101.4 152.8 101.3 C153.9 101.1 154.9 100.9 156.0 100.7 C157.1 100.6 158.1 100.4 159.2 100.2 C160.2 100.0 161.3 99.7 162.4 99.5 C163.4 99.3 164.5 99.0 165.5 98.7 C166.6 98.4 167.7 98.1 168.7 97.8 C169.8 97.5 170.8 97.1 171.9 96.7 C173.0 96.4 174.0 96.0 175.1 95.5 C176.2 95.1 177.2 94.6 178.3 94.2 C179.3 93.7 180.4 93.1 181.5 92.6 C182.5 92.0 183.6 91.4 184.6 90.7 C185.7 90.1 186.8 89.4 187.8 88.7 C188.9 87.9 189.9 87.1 191.0 86.3 C192.1 85.4 193.1 84.5 194.2 83.6 C195.2 82.6 196.3 81.5 197.3 80.4 C198.3 79.4 199.2 78.3 200.0 77.2 C200.8 76.2 201.6 75.1 202.3 74.0 C203.1 73.0 203.7 71.9 204.4 70.9 C205.0 69.8 205.6 68.7 206.2 67.7 C206.7 66.6 207.2 65.6 207.6 64.5 C208.1 63.4 208.5 62.4 208.9 61.3 C209.3 60.3 209.6 59.2 209.9 58.1 C210.3 57.1 210.6 56.0 210.8 55.0 C211.1 53.9 211.3 52.8 211.5 51.8 C211.7 50.7 211.9 49.7 212.0 48.6 C212.2 47.5 212.3 46.5 212.4 45.4 C212.5 44.3 212.6 43.3 212.6 42.2 C212.7 41.2 212.6 40.1 212.6 39.0 C212.6 38.0 212.7 36.9 212.6 35.9 C212.6 34.8 212.6 33.7 212.5 32.7 C212.4 31.6 212.3 30.5 212.1 29.5 C211.8 28.5 211.2 27.2 210.8 26.7 C210.5 26.2 210.4 26.1 209.8 26.5 Z"/><path d="M175.4 123.2 C174.3 123.2 173.3 123.3 172.2 123.4 C171.2 123.4 170.1 123.4 169.0 123.4 C168.0 123.4 166.9 123.4 165.9 123.4 C164.8 123.4 163.7 123.4 162.7 123.4 C161.6 123.4 160.6 123.4 159.5 123.4 C158.4 123.4 157.4 123.4 156.3 123.4 C155.3 123.4 154.2 123.3 153.1 123.4 C152.1 123.4 151.0 123.5 150.0 123.6 C148.9 123.7 147.8 123.8 146.8 123.9 C145.7 124.1 144.7 124.2 143.6 124.4 C142.5 124.6 141.5 124.8 140.4 125.0 C139.3 125.3 138.3 125.5 137.2 125.8 C136.2 126.1 135.1 126.4 134.0 126.8 C133.0 127.1 131.9 127.5 130.9 127.9 C129.8 128.4 128.7 128.8 127.7 129.3 C126.6 129.8 125.6 130.4 124.5 131.0 C123.4 131.6 122.4 132.2 121.3 132.9 C120.3 133.7 119.2 134.5 118.1 135.3 C117.1 136.2 116.0 137.1 115.1 138.1 C114.1 139.0 113.2 140.1 112.4 141.2 C111.6 142.2 110.8 143.3 110.2 144.4 C109.5 145.4 108.9 146.5 108.4 147.5 C108.0 148.6 107.4 149.8 107.4 150.7 C107.3 151.7 107.7 152.8 108.4 153.3 C109.1 153.9 110.4 153.8 111.5 153.9 C112.5 154.0 113.6 153.9 114.6 153.9 C115.7 153.9 116.8 153.9 117.8 153.9 C118.9 153.9 119.9 153.9 121.0 153.9 C122.1 153.9 123.1 153.9 124.2 153.9 C125.2 153.9 126.3 153.9 127.4 153.9 C128.4 153.9 129.5 153.9 130.5 153.9 C131.6 153.9 132.7 153.9 133.7 153.9 C134.8 153.9 135.8 153.9 136.9 153.9 C138.0 153.9 139.0 153.9 140.1 153.9 C141.2 153.9 142.2 153.9 143.3 153.9 C144.3 153.9 145.4 153.9 146.5 153.9 C147.5 153.9 148.6 153.9 149.6 153.9 C150.7 153.9 151.8 153.9 152.8 153.9 C153.9 153.9 154.9 153.9 156.0 153.9 C157.1 153.9 158.1 153.8 159.2 153.9 C160.2 154.0 161.6 153.9 162.3 154.5 C163.0 155.0 163.3 156.1 163.3 157.1 C163.3 158.1 162.6 159.2 162.1 160.3 C161.6 161.3 161.1 162.4 160.5 163.5 C160.0 164.5 159.4 165.6 158.8 166.6 C158.2 167.7 157.6 168.8 156.9 169.8 C156.3 170.9 155.6 171.9 154.8 173.0 C154.1 174.1 153.4 175.1 152.6 176.2 C151.8 177.2 150.9 178.3 150.1 179.4 C149.2 180.4 148.3 181.5 147.3 182.5 C146.4 183.6 145.3 184.7 144.2 185.7 C143.2 186.7 142.1 187.7 141.0 188.6 C140.0 189.5 138.9 190.4 137.9 191.2 C136.8 192.0 135.7 192.7 134.7 193.5 C133.6 194.2 132.6 194.8 131.5 195.5 C130.4 196.1 129.4 196.7 128.3 197.3 C127.3 197.8 126.2 198.3 125.1 198.8 C124.1 199.3 123.0 199.8 122.0 200.2 C120.9 200.7 119.8 201.1 118.8 201.4 C117.7 201.8 116.7 202.1 115.6 202.4 C114.5 202.7 113.5 202.9 112.4 203.2 C111.3 203.4 110.3 203.6 109.2 203.8 C108.2 204.0 107.1 204.2 106.0 204.3 C105.0 204.4 103.9 204.6 102.9 204.6 C101.8 204.7 100.7 204.8 99.7 204.8 C98.6 204.8 97.6 204.9 96.5 204.8 C95.4 204.8 94.4 204.7 93.3 204.6 C92.3 204.5 91.2 204.4 90.1 204.2 C89.1 204.1 88.0 204.0 87.0 203.8 C85.9 203.6 84.8 203.4 83.8 203.1 C82.7 202.8 81.7 202.5 80.6 202.2 C79.5 201.9 78.5 201.6 77.4 201.2 C76.3 200.8 75.3 200.4 74.2 199.9 C73.2 199.4 72.1 198.9 71.0 198.4 C70.0 197.9 68.8 197.1 67.9 196.8 C66.9 196.6 65.5 196.4 65.2 196.9 C64.9 197.3 65.5 198.8 66.1 199.7 C66.8 200.7 68.1 201.7 69.1 202.6 C70.2 203.6 71.3 204.6 72.3 205.5 C73.4 206.4 74.4 207.2 75.5 208.0 C76.6 208.8 77.6 209.5 78.7 210.2 C79.7 210.9 80.8 211.6 81.9 212.3 C82.9 212.9 84.0 213.5 85.0 214.1 C86.1 214.6 87.2 215.2 88.2 215.6 C89.3 216.1 90.3 216.5 91.4 217.0 C92.5 217.4 93.5 217.8 94.6 218.2 C95.7 218.5 96.7 218.8 97.8 219.1 C98.8 219.4 99.9 219.7 101.0 219.9 C102.0 220.2 103.1 220.4 104.1 220.6 C105.2 220.8 106.3 220.9 107.3 221.1 C108.4 221.2 109.4 221.4 110.5 221.5 C111.6 221.6 112.6 221.6 113.7 221.7 C114.7 221.7 115.8 221.7 116.9 221.7 C117.9 221.7 119.0 221.7 120.0 221.7 C121.1 221.6 122.2 221.6 123.2 221.5 C124.3 221.4 125.3 221.2 126.4 221.1 C127.5 221.0 128.5 220.8 129.6 220.6 C130.7 220.5 131.7 220.2 132.8 220.0 C133.8 219.8 134.9 219.5 136.0 219.3 C137.0 219.0 138.1 218.7 139.1 218.4 C140.2 218.1 141.3 217.7 142.3 217.3 C143.4 217.0 144.4 216.6 145.5 216.2 C146.6 215.8 147.6 215.4 148.7 214.9 C149.7 214.4 150.8 214.0 151.9 213.5 C152.9 213.0 154.0 212.4 155.0 211.8 C156.1 211.2 157.2 210.7 158.2 210.0 C159.3 209.4 160.3 208.8 161.4 208.1 C162.5 207.4 163.5 206.7 164.6 205.9 C165.7 205.2 166.7 204.4 167.8 203.6 C168.8 202.8 169.9 201.9 171.0 201.1 C172.0 200.2 173.1 199.3 174.1 198.3 C175.2 197.4 176.3 196.3 177.3 195.3 C178.4 194.2 179.5 193.2 180.5 192.1 C181.5 191.0 182.4 190.0 183.3 188.9 C184.2 187.8 185.1 186.8 186.0 185.7 C186.8 184.7 187.7 183.6 188.5 182.5 C189.3 181.5 190.0 180.4 190.8 179.4 C191.5 178.3 192.3 177.2 193.0 176.2 C193.7 175.1 194.4 174.1 195.0 173.0 C195.7 171.9 196.3 170.9 197.0 169.8 C197.6 168.8 198.2 167.7 198.8 166.6 C199.5 165.6 200.0 164.5 200.6 163.5 C201.2 162.4 201.7 161.3 202.2 160.3 C202.7 159.2 203.3 158.2 203.8 157.1 C204.3 156.0 204.9 155.0 205.4 153.9 C205.9 152.8 206.4 151.8 206.9 150.7 C207.4 149.7 207.8 148.6 208.3 147.5 C208.7 146.5 209.2 145.4 209.6 144.4 C210.1 143.3 210.5 142.2 210.8 141.2 C211.2 140.1 211.5 139.1 211.7 138.0 C211.9 136.9 212.0 135.9 212.0 134.8 C212.0 133.8 211.8 132.7 211.5 131.6 C211.2 130.6 210.8 129.5 210.0 128.5 C209.3 127.4 208.2 126.3 207.2 125.6 C206.2 124.8 205.1 124.3 204.0 123.9 C203.0 123.6 201.9 123.4 200.9 123.3 C199.8 123.1 198.7 123.1 197.7 123.0 C196.6 123.0 195.6 123.0 194.5 123.0 C193.4 123.0 192.4 123.0 191.3 123.0 C190.3 123.0 189.2 123.0 188.1 123.0 C187.1 123.0 186.0 123.0 185.0 123.0 C183.9 123.0 182.8 123.0 181.8 123.0 C180.7 123.0 179.7 123.0 178.6 123.0 C177.5 123.1 176.5 123.1 175.4 123.2 Z"/></svg><span aria-hidden="true">GirlFit</span>
 		</span>
-		<div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+		<div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 	</header>
 
 	<main>
@@ -207,21 +241,37 @@ footer a:active { color: var(--pink-text); }
 		<button class="cta" type="button" data-next>Quero meu convite</button>
 	</section>
 
-	<!-- 2. Personalização -->
+	<!-- 2. Foco (igual à tela do app) -->
 	<section class="step" data-step="1">
-		<span class="label">Seu convite</span>
-		<h1>Conta pra mim</h1>
-		<div class="group" style="margin-top:22px">
-			<span class="label" id="l-foco">Qual é o seu foco?</span>
-			<div class="options" role="radiogroup" aria-labelledby="l-foco" data-name="foco">
-				<button class="opt" type="button" role="radio" aria-checked="false" data-value="gluteo">Glúteo<span class="tick"></span></button>
-				<button class="opt" type="button" role="radio" aria-checked="false" data-value="barriga">Barriga<span class="tick"></span></button>
-				<button class="opt" type="button" role="radio" aria-checked="false" data-value="corpo_todo">Corpo todo<span class="tick"></span></button>
+		<h1><span class="light">Qual área você</span>quer mais evoluir?</h1>
+		<div class="map" id="map">
+			<div class="body frente" role="img" aria-label="Corpo de frente">
+				<img src="assets/foco/front-body.webp" width="315" height="900" alt="" decoding="async">
+				<span class="zone" data-area="barriga" style="--m:url(assets/foco/front-barriga.webp)"></span><span class="zone" data-area="pernas" style="--m:url(assets/foco/front-pernas.webp)"></span><span class="zone" data-area="bracos" style="--m:url(assets/foco/front-bracos.webp)"></span>
+			</div>
+			<div class="body costas" role="img" aria-label="Corpo de costas">
+				<img src="assets/foco/back-body.webp" width="321" height="900" alt="" decoding="async">
+				<span class="zone" data-area="costas" style="--m:url(assets/foco/back-costas.webp)"></span><span class="zone" data-area="bumbum" style="--m:url(assets/foco/back-bumbum.webp)"></span><span class="zone" data-area="pernas" style="--m:url(assets/foco/back-pernas.webp)"></span><span class="zone" data-area="bracos" style="--m:url(assets/foco/back-bracos.webp)"></span>
+			</div>
+			<div class="pills" role="group" aria-label="Escolha uma ou mais áreas">
+				<button class="pill" type="button" role="checkbox" aria-checked="false" data-area="todo"><span>Corpo todo</span><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+				<button class="pill" type="button" role="checkbox" aria-checked="false" data-area="barriga"><span>Abdômen</span><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+				<button class="pill" type="button" role="checkbox" aria-checked="false" data-area="bumbum"><span>Bumbum</span><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+				<button class="pill" type="button" role="checkbox" aria-checked="false" data-area="pernas"><span>Pernas</span><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+				<button class="pill" type="button" role="checkbox" aria-checked="false" data-area="bracos"><span>Braços</span><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+				<button class="pill" type="button" role="checkbox" aria-checked="false" data-area="costas"><span>Costas</span><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
 			</div>
 		</div>
-		<div class="group">
-			<span class="label" id="l-local">Onde você treina?</span>
-			<div class="options two" role="radiogroup" aria-labelledby="l-local" data-name="local_treino">
+		<div class="sides" aria-hidden="true"><span>Frente</span><span>Costas</span></div>
+		<div class="spacer"></div>
+		<button class="cta" type="button" id="go1" data-next disabled>Continuar</button>
+	</section>
+
+	<!-- 3. Onde treina -->
+	<section class="step" data-step="2">
+		<h1><span class="light">E onde você</span>vai treinar?</h1>
+		<div class="group" style="margin-top:22px">
+			<div class="options two" role="radiogroup" aria-label="Onde você treina" data-name="local_treino">
 				<button class="opt" type="button" role="radio" aria-checked="false" data-value="casa">Em casa<span class="tick"></span></button>
 				<button class="opt" type="button" role="radio" aria-checked="false" data-value="academia">Na academia<span class="tick"></span></button>
 			</div>
@@ -234,12 +284,13 @@ footer a:active { color: var(--pink-text); }
 		<button class="cta" type="button" id="go2" data-next disabled>Continuar</button>
 	</section>
 
-	<!-- 3. Nome e e-mail -->
-	<section class="step" data-step="2">
+	<!-- 4. Nome e e-mail -->
+	<section class="step" data-step="3">
 		<span class="label">Quase lá</span>
 		<h1>Pra onde mando seu convite?</h1>
 		<p class="lead">No dia do lançamento você recebe um e-mail do GirlFit.</p>
 		<form id="form" novalidate style="margin-top:22px">
+			<div class="hp" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
 			<div class="field">
 				<label for="nome">Seu nome</label>
 				<input id="nome" name="nome" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" placeholder="Como a Britney te chama" required>
@@ -249,6 +300,7 @@ footer a:active { color: var(--pink-text); }
 				<label for="email">Seu e-mail</label>
 				<input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="voce@email.com" required>
 				<p class="err" id="e-email">Confere o e-mail. Ele precisa ser assim: voce@email.com</p>
+				<button class="suggest" type="button" id="suggest"></button>
 			</div>
 			<label class="consent">
 				<input type="checkbox" id="ok">
@@ -262,8 +314,8 @@ footer a:active { color: var(--pink-text); }
 		<button class="cta" type="submit" form="form" id="send"><span class="spin" aria-hidden="true"></span><span>Garantir meu convite</span></button>
 	</section>
 
-	<!-- 4. Convite -->
-	<section class="step" data-step="3">
+	<!-- 5. Convite -->
+	<section class="step" data-step="4">
 		<span class="label">Você está na lista</span>
 		<h1>Seu convite está guardado</h1>
 		<div class="card invite">
@@ -307,42 +359,88 @@ const CONFIG = {
 };
 // ======================================
 
-const FOCO = { gluteo: "Glúteo", barriga: "Barriga", corpo_todo: "Corpo todo" };
+const AREAS = { todo: "Corpo todo", barriga: "Abdômen", bumbum: "Bumbum", pernas: "Pernas", bracos: "Braços", costas: "Costas" };
 const LOCAL = { casa: "Em casa", academia: "Na academia" };
+// Uma frase da Britney pra cada foco (ou "mix", quando ela escolhe mais de uma área) e local.
 const FRASES = {
-	"gluteo|casa": "Glúteo em casa? Amo. Um tapetinho e a gente já faz muita coisa juntas.",
-	"gluteo|academia": "Glúteo na academia, fechou. Eu te explico cada aparelho, sem vergonha nenhuma.",
-	"barriga|casa": "Barriga em casa, perfeito. Treino curtinho, no seu ritmo, e eu te lembro de não pular o dia.",
-	"barriga|academia": "Barriga na academia? Bora. Eu fico no seu ouvido pra você não desanimar no meio.",
-	"corpo_todo|casa": "Corpo todo em casa, adoro. A gente monta uma rotina que cabe no seu dia.",
-	"corpo_todo|academia": "Corpo todo na academia, combinado. Eu te digo o que fazer, você só aparece.",
+	"todo|casa": "Corpo todo em casa, adoro. A gente monta uma rotina que cabe no seu dia.",
+	"todo|academia": "Corpo todo na academia, combinado. Eu te digo o que fazer, você só aparece.",
+	"barriga|casa": "Abdômen em casa, perfeito. Treino curtinho, no seu ritmo, e eu te lembro de não pular o dia.",
+	"barriga|academia": "Abdômen na academia? Bora. Eu fico no seu ouvido pra você não desanimar no meio.",
+	"bumbum|casa": "Bumbum em casa? Amo. Um tapetinho e a gente já faz muita coisa juntas.",
+	"bumbum|academia": "Bumbum na academia, fechou. Eu te explico cada aparelho, sem vergonha nenhuma.",
+	"pernas|casa": "Pernas em casa, bora. Dá pra treinar bem até na sala, eu te mostro como.",
+	"pernas|academia": "Dia de perna na academia? Eu vou junto, série por série.",
+	"bracos|casa": "Braços em casa, ótimo. Uma garrafinha de água já vira peso, confia.",
+	"bracos|academia": "Braços na academia, amei. Eu te ajudo a escolher a carga sem medo.",
+	"costas|casa": "Costas em casa, boa. Eu te passo exercício que cabe no seu cantinho.",
+	"costas|academia": "Costas na academia, combinado. Eu te mostro cada puxada, devagar e certinho.",
+	"mix|casa": "Mais de uma área em casa? Adoro. Eu divido tudo nos seus dias, sem pressa.",
+	"mix|academia": "Mais de uma área na academia, fechou. Eu organizo cada dia pra você.",
 };
+// Erros de digitação comuns no domínio do e-mail.
+const TYPOS = {
+	"gmial.com": "gmail.com", "gmal.com": "gmail.com", "gmai.com": "gmail.com", "gamil.com": "gmail.com", "gnail.com": "gmail.com",
+	"gmail.co": "gmail.com", "gmail.con": "gmail.com", "gmail.cm": "gmail.com", "gmail.com.br": "gmail.com", "gmaill.com": "gmail.com",
+	"hotmial.com": "hotmail.com", "hotmal.com": "hotmail.com", "hotmai.com": "hotmail.com", "hotmail.co": "hotmail.com", "hotmail.con": "hotmail.com", "hotamil.com": "hotmail.com",
+	"outlok.com": "outlook.com", "outlook.co": "outlook.com", "outlook.con": "outlook.com",
+	"icloud.co": "icloud.com", "iclod.com": "icloud.com", "icoud.com": "icloud.com", "icloud.con": "icloud.com",
+	"yahoo.com.b": "yahoo.com.br", "yaho.com.br": "yahoo.com.br", "yahoo.con": "yahoo.com",
+};
+// De onde ela veio: ?origem=tiktok no link da bio (ou utm_source), ou o site anterior.
+const ORIGEM = (() => {
+	const q = new URLSearchParams(location.search);
+	const v = q.get("origem") || q.get("utm_source");
+	if (v) return v.toLowerCase().slice(0, 40);
+	const r = document.referrer;
+	for (const k of ["tiktok", "instagram", "facebook", "youtube", "google"]) if (r.includes(k)) return k;
+	return null;
+})();
 const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
 
 const $ = (id) => document.getElementById(id);
 const steps = [...document.querySelectorAll(".step")];
 const dots = [...document.querySelectorAll("#dots i")];
-const state = { step: 0, foco: null, local_treino: null };
+const state = { step: 0, foco: [], local_treino: null };
 
 function show(n) {
 	state.step = n;
 	steps.forEach((s, i) => s.classList.toggle("on", i === n));
 	dots.forEach((d, i) => d.classList.toggle("on", i === n));
-	$("back").classList.toggle("on", n === 1 || n === 2);
+	$("back").classList.toggle("on", n >= 1 && n <= 3);
 	window.scrollTo(0, 0);
-	if (n === 2) setTimeout(() => $("nome").focus({ preventScroll: true }), 350);
+	if (n === 3) setTimeout(() => $("nome").focus({ preventScroll: true }), 350);
 }
 document.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => show(state.step + 1)));
 $("back").addEventListener("click", () => show(Math.max(0, state.step - 1)));
+
+// Foco: várias áreas; "Corpo todo" vale sozinho e acende tudo.
+const pillEls = [...document.querySelectorAll(".pill")];
+const zoneEls = [...document.querySelectorAll(".zone")];
+pillEls.forEach((pill) => pill.addEventListener("click", () => {
+	const area = pill.dataset.area;
+	let sel = state.foco.filter((a) => a !== "todo");
+	if (area === "todo") sel = state.foco.includes("todo") ? [] : ["todo"];
+	else sel = sel.includes(area) ? sel.filter((a) => a !== area) : [...sel, area];
+	state.foco = sel;
+	pillEls.forEach((p) => p.setAttribute("aria-checked", String(sel.includes(p.dataset.area))));
+	const all = sel.includes("todo");
+	zoneEls.forEach((z) => z.classList.toggle("on", all || sel.includes(z.dataset.area)));
+	$("go1").disabled = sel.length === 0;
+	$("go1").textContent = all ? "Continuar · corpo todo" : sel.length === 0 ? "Continuar" : `Continuar · ${sel.length} ${sel.length === 1 ? "área" : "áreas"}`;
+	if (state.local_treino) updateFrase();
+}));
+const focoKey = () => (state.foco.length > 1 ? "mix" : state.foco[0]);
+const focoText = () => (state.foco.includes("todo") ? AREAS.todo : state.foco.map((a) => AREAS[a]).join(" · "));
+function updateFrase() { $("frase").textContent = FRASES[focoKey() + "|" + state.local_treino]; $("say").classList.remove("hide"); }
 
 document.querySelectorAll(".options").forEach((group) => {
 	const name = group.dataset.name;
 	group.querySelectorAll(".opt").forEach((opt) => opt.addEventListener("click", () => {
 		group.querySelectorAll(".opt").forEach((o) => o.setAttribute("aria-checked", String(o === opt)));
 		state[name] = opt.dataset.value;
-		const done = state.foco && state.local_treino;
-		$("go2").disabled = !done;
-		if (done) { $("frase").textContent = FRASES[state.foco + "|" + state.local_treino]; $("say").classList.remove("hide"); }
+		$("go2").disabled = false;
+		updateFrase();
 	}));
 });
 
@@ -350,8 +448,25 @@ function setErr(id, on, text) {
 	const e = $(id); if (text) e.textContent = text; e.classList.toggle("on", on);
 }
 $("nome").addEventListener("input", () => { $("nome").removeAttribute("aria-invalid"); setErr("e-nome", false); });
-$("email").addEventListener("input", () => { $("email").removeAttribute("aria-invalid"); setErr("e-email", false); setErr("e-form", false); });
+$("email").addEventListener("input", () => { $("email").removeAttribute("aria-invalid"); setErr("e-email", false); setErr("e-form", false); $("suggest").classList.remove("on"); typoShown = ""; });
+let typoShown = "";
+function typoFix(email) {
+	const [user, dom] = email.split("@");
+	return dom && TYPOS[dom] ? `${user}@${TYPOS[dom]}` : "";
+}
+$("suggest").addEventListener("click", () => {
+	$("email").value = $("suggest").dataset.fix; $("suggest").classList.remove("on"); typoShown = "";
+});
 $("ok").addEventListener("change", () => setErr("e-ok", false));
+
+function fillInvite(nome, email, numero) {
+	$("c-num").textContent = CONFIG.numeroConvite || String(numero);
+	$("c-nome").textContent = nome;
+	$("c-foco").textContent = focoText();
+	$("c-local").textContent = LOCAL[state.local_treino];
+	$("c-email").textContent = email;
+	show(4);
+}
 
 let sending = false;
 $("form").addEventListener("submit", async (ev) => {
@@ -368,28 +483,34 @@ $("form").addEventListener("submit", async (ev) => {
 	if (badNome) return $("nome").focus();
 	if (badEmail) return $("email").focus();
 	if (!ok) return;
+	// Domínio com cara de erro de digitação: avisa uma vez (se ela mandar de novo, vai como está).
+	const fix = typoFix(email);
+	if (fix && typoShown !== email) {
+		typoShown = email; $("suggest").dataset.fix = fix;
+		$("suggest").textContent = `Você quis dizer ${fix}? Toque pra corrigir.`; $("suggest").classList.add("on");
+		return;
+	}
+	// Robô preencheu o campo escondido: finge que deu certo e não salva.
+	if ($("site").value) { fillInvite(nome, email, 0); return; }
 
 	sending = true; $("send").classList.add("busy"); $("send").disabled = true;
 	try {
 		const res = await fetch(CONFIG.supabaseUrl + "/rest/v1/rpc/entrar_lista_vip", {
 			method: "POST",
 			headers: { "Content-Type": "application/json", apikey: CONFIG.supabaseKey },
-			body: JSON.stringify({ p_nome: nome, p_email: email, p_foco: state.foco, p_local_treino: state.local_treino, p_consentimento: true }),
+			body: JSON.stringify({ p_nome: nome, p_email: email, p_foco: state.foco, p_local_treino: state.local_treino, p_consentimento: true, p_origem: ORIGEM }),
 		});
 		const data = await res.json().catch(() => null);
 		if (res.ok && Number.isInteger(data)) {
-			$("c-num").textContent = CONFIG.numeroConvite || String(data);
-			$("c-nome").textContent = nome;
-			$("c-foco").textContent = FOCO[state.foco];
-			$("c-local").textContent = LOCAL[state.local_treino];
-			$("c-email").textContent = email;
-			show(3);
+			fillInvite(nome, email, data);
 			return;
 		}
 		const msg = data && data.message;
 		if (msg === "email_repetido") {
 			$("email").setAttribute("aria-invalid", "true");
 			setErr("e-email", true, "Esse e-mail já está na lista. Seu convite já está guardado.");
+		} else if (msg === "muitas_tentativas") {
+			setErr("e-form", true, "Muitas inscrições seguidas desta conexão. Tenta de novo daqui a pouco.");
 		} else if (msg === "email_invalido") {
 			$("email").setAttribute("aria-invalid", "true"); setErr("e-email", true);
 		} else {

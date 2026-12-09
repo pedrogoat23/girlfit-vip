@@ -1,6 +1,8 @@
 # GirlFit · Lista VIP
 
-Página da bio: https://pedrogoat23.github.io/girlfit-vip/
+Página da bio: https://girlfit-vip.vercel.app/ (também em https://pedrogoat23.github.io/girlfit-vip/)
+
+Use `?origem=tiktok` ou `?origem=instagram` no link de cada bio pra saber de onde cada uma veio.
 
 - Página estática (`index.html`), sem build. Links do TikTok/Instagram ficam no `CONFIG`, no topo do `<script>`.
 - Salva na tabela `lista_vip` do Supabase do GirlFit pela função `entrar_lista_vip` (só insere). SQL em `supabase/lista_vip.sql`.
