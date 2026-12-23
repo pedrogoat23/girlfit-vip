@@ -9,3 +9,5 @@ Use `?origem=tiktok` ou `?origem=instagram` no link de cada bio pra saber de ond
 - A chave da página é a publishable (pública). Nenhuma chave secreta aqui.
 
 Desde 23/12/2026 o `index.html` mostra o app e leva pra App Store. A lista VIP antiga ficou em `lista.html`.
+
+`plano/` é o Plano SHAPE: o link que vai no direct de quem comenta SHAPE nos Reels.

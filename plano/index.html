@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plano SHAPE</title>
+<meta name="description" content="Seu treino de glúteo, a semana montada e o que fazer hoje.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF4F7">
+<meta property="og:title" content="Plano SHAPE">
+<meta property="og:description" content="Seu treino de glúteo, a semana montada e o que fazer hoje.">
+<meta property="og:image" content="https://girlfit-vip.vercel.app/assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preload" href="../assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Lexend"; src: url(../assets/fonts/lexend.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(../assets/fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root {
+	--bg: #FFF4F7; --halo: #FFD9E6; --card: #FFFFFF; --sunken: #FBF0F4; --hair: #F2E3E9;
+	--title: #2A1A1F; --body: #5E474F; --secondary: #7F676F; --faint: #806B73;
+	--accent: #E3367A; --pink-text: #C81E64; --soft: #FFF1F5; --soft-line: #F8D5E0;
+	--off: #F4E4EA; --off-ink: #B5A2A9;
+	--screen: radial-gradient(120% 48% at 50% -4%, #FFD9E6 0%, rgba(255,217,230,0) 100%);
+	--shadow-card: 0px 1px 2px rgba(176,58,104,0.04), 0px 14px 34px -14px rgba(176,58,104,0.12);
+	--primary: linear-gradient(180deg, #E23C80 0%, #CF2566 100%);
+	--primary-shadow: 0px 14px 28px -12px rgba(207,37,102,0.55);
+	--ring: 0px 0px 0px 1.5px #E3367A, 0px 0px 0px 6px rgba(227,54,122,0.10), 0px 6px 14px -4px rgba(227,54,122,0.30);
+	--r-card: 28px; --r-small: 22px; --r-pill: 999px;
+	--display: "Lexend", system-ui, sans-serif; --text: "Figtree", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body {
+	min-height: 100dvh; background: var(--screen), var(--bg); background-repeat: no-repeat;
+	color: var(--body); font: 400 15px/22px var(--text); -webkit-font-smoothing: antialiased;
+	-webkit-tap-highlight-color: transparent;
+}
+.wrap {
+	max-width: 440px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column;
+	padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 16px);
+}
+.top { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 20px; }
+/* Logo igual à tela "Entrar": G + "GirlFit" em Lexend 600, 22 pt, G 0,92× a letra, vão 0,2×. */
+.logo { display: inline-flex; align-items: center; gap: 4.4px; color: var(--accent); text-decoration: none; direction: ltr; }
+.logo svg { height: 20.24px; width: auto; }
+.logo span { font: 600 22px/1 var(--display); letter-spacing: -0.015em; color: var(--accent); }
+.top { justify-content: center; margin-bottom: 12px; }
+.wrap { padding-bottom: calc(env(safe-area-inset-bottom) + 130px); }
+h1 { font: 600 31px/37px var(--display); letter-spacing: -0.025em; color: var(--title); text-align: center; text-wrap: balance; }
+.lead { margin-top: 10px; text-align: center; font-size: 16px; line-height: 23px; text-wrap: balance; }
+.hero { position: relative; margin-top: 14px; height: 312px; }
+.hero .halo { position: absolute; inset: 10% 0 0; background: radial-gradient(closest-side, rgba(255,210,226,0.9), rgba(255,210,226,0)); }
+.phone { position: absolute; right: 8px; top: 4px; width: 136px; aspect-ratio: 1206 / 2622; border-radius: 26px; padding: 5px; background: #2A2528; box-shadow: 0px 30px 60px -26px rgba(176,58,104,0.45), 0px 4px 12px rgba(74,34,64,0.08); transform: rotate(4deg); }
+.phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 21px; }
+.britney { position: absolute; left: -14px; bottom: -4px; width: 240px; height: auto; filter: drop-shadow(0 18px 24px rgba(176,58,104,0.18)); }
+h2 { font: 500 22px/28px var(--display); letter-spacing: -0.015em; color: var(--title); margin: 30px 0 14px; }
+.prints { display: flex; gap: 12px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 8px; scroll-snap-type: x mandatory; scroll-padding: 20px; scrollbar-width: none; }
+.prints::-webkit-scrollbar { display: none; }
+.prints img { flex: 0 0 58%; max-width: 230px; height: auto; border-radius: 22px; scroll-snap-align: start; box-shadow: var(--shadow-card); }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 18px 20px calc(env(safe-area-inset-bottom) + 12px); background: linear-gradient(180deg, rgba(255,244,247,0) 0%, #FFF4F7 26%); }
+.bar div { max-width: 400px; margin: 0 auto; text-align: center; }
+.cta { height: 58px; border-radius: var(--r-pill); background: var(--primary); box-shadow: var(--primary-shadow); color: #fff; font: 600 18px/1 var(--display); letter-spacing: -0.01em; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform .12s; }
+.cta:active { transform: scale(0.98); }
+.cta:focus-visible { outline: 3px solid var(--title); outline-offset: 3px; }
+.note { margin-top: 9px; font: 500 13px/17px var(--text); color: var(--secondary); }
+footer { margin-top: 28px; text-align: center; font: 500 12px/16px var(--text); color: var(--faint); }
+footer a { color: var(--faint); text-decoration: none; padding: 8px 6px; display: inline-block; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.lead { margin-bottom: 0; }
+h2 { font-size: 24px; line-height: 30px; margin: 38px 0 6px; }
+h2 + p { margin-bottom: 14px; }
+.b-top { display: block; width: 210px; height: 190px; object-fit: cover; object-position: top; margin: 12px auto 0; -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); }
+.card { background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-card); padding: 6px 18px; }
+.row { display: flex; gap: 14px; padding: 14px 0; align-items: flex-start; }
+.row + .row { border-top: 1px solid var(--hair); }
+.row b { display: block; font: 600 16px/21px var(--text); color: var(--title); }
+.row span { display: block; margin-top: 2px; }
+.row .n { flex: 0 0 auto; margin: 0; min-width: 62px; font: 600 14px/21px var(--display); color: var(--pink-text); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--off); border-radius: var(--r-pill); padding: 4px; margin-bottom: 14px; }
+.seg button { height: 44px; border: 0; border-radius: var(--r-pill); background: none; font: 600 15px/1 var(--text); color: var(--secondary); cursor: pointer; }
+.seg button[aria-pressed=true] { background: var(--card); color: var(--pink-text); box-shadow: var(--shadow-card); }
+.tip { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--secondary); }
+label.row { cursor: pointer; }
+label.row input { flex: 0 0 24px; width: 24px; height: 24px; margin: 0; accent-color: var(--accent); }
+label.row span { margin: 0; }
+label.row span span { margin-top: 2px; }
+.sell { margin: 38px -20px 0; padding: 32px 20px; background: linear-gradient(180deg, #D92F72 0%, #A81C53 100%); color: #FFE9F1; }
+.sell h2 { margin: 0 0 8px; color: #fff; font-weight: 600; font-size: 27px; line-height: 33px; text-wrap: balance; }
+.sell ul { list-style: none; padding: 0; margin: 18px 0 22px; display: grid; gap: 14px; }
+.sell li b { display: block; color: #fff; font: 600 16px/21px var(--text); }
+.sell .cta { background: #fff; color: #C81E64; box-shadow: none; }
+.sell .prints { margin-top: 20px; }
+.sell .note { color: #FFDCE8; text-align: center; }
+.cta.in { margin-top: 16px; }
+.fine { margin-top: 28px; font-size: 13px; line-height: 19px; color: var(--secondary); }
+</style>
+</head>
+<body>
+<div class="wrap">
+	<header class="top"><span class="logo" role="img" aria-label="GirlFit">
+			<svg viewBox="43 26.1 169.7 195.6" fill="currentColor" aria-hidden="true"><path d="M209.8 26.5 C209.2 26.9 208.2 27.9 207.4 28.9 C206.7 29.8 206.0 31.0 205.2 32.0 C204.3 33.1 203.4 34.2 202.4 35.2 C201.5 36.3 200.3 37.4 199.3 38.3 C198.2 39.2 197.2 40.1 196.1 40.9 C195.0 41.7 194.0 42.4 192.9 43.1 C191.8 43.8 190.8 44.4 189.7 45.0 C188.7 45.7 187.6 46.2 186.5 46.8 C185.5 47.3 184.4 47.8 183.4 48.2 C182.3 48.7 181.2 49.1 180.2 49.5 C179.1 50.0 178.1 50.3 177.0 50.7 C175.9 51.1 174.9 51.4 173.8 51.8 C172.8 52.1 171.7 52.4 170.6 52.7 C169.6 53.0 168.5 53.3 167.5 53.6 C166.4 53.8 165.3 54.1 164.3 54.3 C163.2 54.6 162.2 54.8 161.1 55.1 C160.0 55.3 159.0 55.5 157.9 55.7 C156.8 55.9 155.8 56.1 154.7 56.3 C153.7 56.5 152.6 56.7 151.5 56.9 C150.5 57.1 149.4 57.2 148.4 57.4 C147.3 57.6 146.2 57.8 145.2 58.0 C144.1 58.2 143.1 58.4 142.0 58.5 C140.9 58.7 139.9 58.9 138.8 59.1 C137.8 59.3 136.7 59.5 135.6 59.7 C134.6 59.9 133.5 60.1 132.5 60.3 C131.4 60.5 130.3 60.7 129.3 61.0 C128.2 61.2 127.2 61.4 126.1 61.6 C125.0 61.9 124.0 62.1 122.9 62.4 C121.8 62.6 120.8 62.9 119.7 63.1 C118.7 63.4 117.6 63.6 116.5 63.9 C115.5 64.2 114.4 64.5 113.4 64.8 C112.3 65.1 111.2 65.4 110.2 65.7 C109.1 66.1 108.1 66.4 107.0 66.7 C105.9 67.1 104.9 67.5 103.8 67.9 C102.8 68.2 101.7 68.6 100.6 69.0 C99.6 69.4 98.5 69.9 97.5 70.4 C96.4 70.8 95.3 71.3 94.3 71.8 C93.2 72.3 92.2 72.8 91.1 73.3 C90.0 73.9 89.0 74.4 87.9 74.9 C86.8 75.5 85.8 76.1 84.7 76.7 C83.7 77.4 82.6 78.0 81.5 78.7 C80.5 79.4 79.4 80.1 78.4 80.9 C77.3 81.6 76.2 82.4 75.2 83.2 C74.1 84.1 73.1 84.9 72.0 85.8 C70.9 86.7 69.9 87.7 68.8 88.7 C67.8 89.7 66.7 90.8 65.6 91.9 C64.6 92.9 63.5 94.0 62.6 95.0 C61.7 96.1 60.8 97.2 60.0 98.2 C59.1 99.3 58.3 100.3 57.6 101.4 C56.8 102.5 56.1 103.5 55.4 104.6 C54.7 105.7 54.1 106.7 53.5 107.8 C52.8 108.8 52.3 109.9 51.7 111.0 C51.2 112.0 50.6 113.1 50.1 114.1 C49.6 115.2 49.2 116.3 48.7 117.3 C48.3 118.4 47.9 119.4 47.5 120.5 C47.1 121.6 46.7 122.6 46.4 123.7 C46.0 124.7 45.8 125.8 45.5 126.9 C45.2 127.9 44.9 129.0 44.7 130.0 C44.4 131.1 44.2 132.2 44.0 133.2 C43.8 134.3 43.7 135.3 43.5 136.4 C43.4 137.5 43.2 138.5 43.2 139.6 C43.1 140.7 43.1 141.7 43.0 142.8 C43.0 143.8 43.0 144.9 43.0 146.0 C43.0 147.0 43.0 148.1 43.0 149.1 C43.1 150.2 43.1 151.3 43.2 152.3 C43.3 153.4 43.4 154.4 43.6 155.5 C43.7 156.6 43.9 157.6 44.1 158.7 C44.3 159.7 44.5 161.0 44.9 161.9 C45.3 162.7 46.2 163.9 46.7 163.8 C47.3 163.7 47.7 162.2 48.0 161.2 C48.4 160.3 48.4 159.1 48.6 158.0 C48.9 157.0 49.1 155.9 49.4 154.9 C49.7 153.8 49.9 152.7 50.3 151.7 C50.7 150.6 51.1 149.6 51.5 148.5 C51.9 147.4 52.4 146.4 52.8 145.3 C53.3 144.3 53.9 143.2 54.5 142.1 C55.1 141.1 55.7 140.0 56.4 139.0 C57.0 137.9 57.8 136.8 58.5 135.8 C59.3 134.7 60.1 133.7 61.0 132.6 C61.8 131.5 62.8 130.5 63.7 129.4 C64.7 128.4 65.9 127.2 66.9 126.2 C68.0 125.3 69.0 124.3 70.1 123.4 C71.2 122.6 72.2 121.7 73.3 120.9 C74.3 120.2 75.4 119.4 76.5 118.7 C77.5 118.0 78.6 117.4 79.6 116.7 C80.7 116.1 81.8 115.6 82.8 115.0 C83.9 114.5 84.9 113.9 86.0 113.4 C87.1 112.9 88.1 112.5 89.2 112.1 C90.2 111.6 91.3 111.2 92.4 110.8 C93.4 110.4 94.5 110.0 95.5 109.7 C96.6 109.3 97.7 109.0 98.7 108.7 C99.8 108.4 100.8 108.1 101.9 107.8 C103.0 107.5 104.0 107.3 105.1 107.1 C106.2 106.8 107.2 106.6 108.3 106.4 C109.3 106.2 110.4 106.0 111.5 105.8 C112.5 105.6 113.6 105.4 114.6 105.3 C115.7 105.1 116.8 105.0 117.8 104.8 C118.9 104.7 119.9 104.5 121.0 104.4 C122.1 104.2 123.1 104.1 124.2 104.0 C125.2 103.9 126.3 103.8 127.4 103.7 C128.4 103.6 129.5 103.5 130.5 103.4 C131.6 103.3 132.7 103.2 133.7 103.1 C134.8 103.0 135.8 103.0 136.9 102.9 C138.0 102.8 139.0 102.7 140.1 102.6 C141.2 102.5 142.2 102.4 143.3 102.3 C144.3 102.2 145.4 102.1 146.5 102.0 C147.5 101.9 148.6 101.8 149.6 101.7 C150.7 101.5 151.8 101.4 152.8 101.3 C153.9 101.1 154.9 100.9 156.0 100.7 C157.1 100.6 158.1 100.4 159.2 100.2 C160.2 100.0 161.3 99.7 162.4 99.5 C163.4 99.3 164.5 99.0 165.5 98.7 C166.6 98.4 167.7 98.1 168.7 97.8 C169.8 97.5 170.8 97.1 171.9 96.7 C173.0 96.4 174.0 96.0 175.1 95.5 C176.2 95.1 177.2 94.6 178.3 94.2 C179.3 93.7 180.4 93.1 181.5 92.6 C182.5 92.0 183.6 91.4 184.6 90.7 C185.7 90.1 186.8 89.4 187.8 88.7 C188.9 87.9 189.9 87.1 191.0 86.3 C192.1 85.4 193.1 84.5 194.2 83.6 C195.2 82.6 196.3 81.5 197.3 80.4 C198.3 79.4 199.2 78.3 200.0 77.2 C200.8 76.2 201.6 75.1 202.3 74.0 C203.1 73.0 203.7 71.9 204.4 70.9 C205.0 69.8 205.6 68.7 206.2 67.7 C206.7 66.6 207.2 65.6 207.6 64.5 C208.1 63.4 208.5 62.4 208.9 61.3 C209.3 60.3 209.6 59.2 209.9 58.1 C210.3 57.1 210.6 56.0 210.8 55.0 C211.1 53.9 211.3 52.8 211.5 51.8 C211.7 50.7 211.9 49.7 212.0 48.6 C212.2 47.5 212.3 46.5 212.4 45.4 C212.5 44.3 212.6 43.3 212.6 42.2 C212.7 41.2 212.6 40.1 212.6 39.0 C212.6 38.0 212.7 36.9 212.6 35.9 C212.6 34.8 212.6 33.7 212.5 32.7 C212.4 31.6 212.3 30.5 212.1 29.5 C211.8 28.5 211.2 27.2 210.8 26.7 C210.5 26.2 210.4 26.1 209.8 26.5 Z"/><path d="M175.4 123.2 C174.3 123.2 173.3 123.3 172.2 123.4 C171.2 123.4 170.1 123.4 169.0 123.4 C168.0 123.4 166.9 123.4 165.9 123.4 C164.8 123.4 163.7 123.4 162.7 123.4 C161.6 123.4 160.6 123.4 159.5 123.4 C158.4 123.4 157.4 123.4 156.3 123.4 C155.3 123.4 154.2 123.3 153.1 123.4 C152.1 123.4 151.0 123.5 150.0 123.6 C148.9 123.7 147.8 123.8 146.8 123.9 C145.7 124.1 144.7 124.2 143.6 124.4 C142.5 124.6 141.5 124.8 140.4 125.0 C139.3 125.3 138.3 125.5 137.2 125.8 C136.2 126.1 135.1 126.4 134.0 126.8 C133.0 127.1 131.9 127.5 130.9 127.9 C129.8 128.4 128.7 128.8 127.7 129.3 C126.6 129.8 125.6 130.4 124.5 131.0 C123.4 131.6 122.4 132.2 121.3 132.9 C120.3 133.7 119.2 134.5 118.1 135.3 C117.1 136.2 116.0 137.1 115.1 138.1 C114.1 139.0 113.2 140.1 112.4 141.2 C111.6 142.2 110.8 143.3 110.2 144.4 C109.5 145.4 108.9 146.5 108.4 147.5 C108.0 148.6 107.4 149.8 107.4 150.7 C107.3 151.7 107.7 152.8 108.4 153.3 C109.1 153.9 110.4 153.8 111.5 153.9 C112.5 154.0 113.6 153.9 114.6 153.9 C115.7 153.9 116.8 153.9 117.8 153.9 C118.9 153.9 119.9 153.9 121.0 153.9 C122.1 153.9 123.1 153.9 124.2 153.9 C125.2 153.9 126.3 153.9 127.4 153.9 C128.4 153.9 129.5 153.9 130.5 153.9 C131.6 153.9 132.7 153.9 133.7 153.9 C134.8 153.9 135.8 153.9 136.9 153.9 C138.0 153.9 139.0 153.9 140.1 153.9 C141.2 153.9 142.2 153.9 143.3 153.9 C144.3 153.9 145.4 153.9 146.5 153.9 C147.5 153.9 148.6 153.9 149.6 153.9 C150.7 153.9 151.8 153.9 152.8 153.9 C153.9 153.9 154.9 153.9 156.0 153.9 C157.1 153.9 158.1 153.8 159.2 153.9 C160.2 154.0 161.6 153.9 162.3 154.5 C163.0 155.0 163.3 156.1 163.3 157.1 C163.3 158.1 162.6 159.2 162.1 160.3 C161.6 161.3 161.1 162.4 160.5 163.5 C160.0 164.5 159.4 165.6 158.8 166.6 C158.2 167.7 157.6 168.8 156.9 169.8 C156.3 170.9 155.6 171.9 154.8 173.0 C154.1 174.1 153.4 175.1 152.6 176.2 C151.8 177.2 150.9 178.3 150.1 179.4 C149.2 180.4 148.3 181.5 147.3 182.5 C146.4 183.6 145.3 184.7 144.2 185.7 C143.2 186.7 142.1 187.7 141.0 188.6 C140.0 189.5 138.9 190.4 137.9 191.2 C136.8 192.0 135.7 192.7 134.7 193.5 C133.6 194.2 132.6 194.8 131.5 195.5 C130.4 196.1 129.4 196.7 128.3 197.3 C127.3 197.8 126.2 198.3 125.1 198.8 C124.1 199.3 123.0 199.8 122.0 200.2 C120.9 200.7 119.8 201.1 118.8 201.4 C117.7 201.8 116.7 202.1 115.6 202.4 C114.5 202.7 113.5 202.9 112.4 203.2 C111.3 203.4 110.3 203.6 109.2 203.8 C108.2 204.0 107.1 204.2 106.0 204.3 C105.0 204.4 103.9 204.6 102.9 204.6 C101.8 204.7 100.7 204.8 99.7 204.8 C98.6 204.8 97.6 204.9 96.5 204.8 C95.4 204.8 94.4 204.7 93.3 204.6 C92.3 204.5 91.2 204.4 90.1 204.2 C89.1 204.1 88.0 204.0 87.0 203.8 C85.9 203.6 84.8 203.4 83.8 203.1 C82.7 202.8 81.7 202.5 80.6 202.2 C79.5 201.9 78.5 201.6 77.4 201.2 C76.3 200.8 75.3 200.4 74.2 199.9 C73.2 199.4 72.1 198.9 71.0 198.4 C70.0 197.9 68.8 197.1 67.9 196.8 C66.9 196.6 65.5 196.4 65.2 196.9 C64.9 197.3 65.5 198.8 66.1 199.7 C66.8 200.7 68.1 201.7 69.1 202.6 C70.2 203.6 71.3 204.6 72.3 205.5 C73.4 206.4 74.4 207.2 75.5 208.0 C76.6 208.8 77.6 209.5 78.7 210.2 C79.7 210.9 80.8 211.6 81.9 212.3 C82.9 212.9 84.0 213.5 85.0 214.1 C86.1 214.6 87.2 215.2 88.2 215.6 C89.3 216.1 90.3 216.5 91.4 217.0 C92.5 217.4 93.5 217.8 94.6 218.2 C95.7 218.5 96.7 218.8 97.8 219.1 C98.8 219.4 99.9 219.7 101.0 219.9 C102.0 220.2 103.1 220.4 104.1 220.6 C105.2 220.8 106.3 220.9 107.3 221.1 C108.4 221.2 109.4 221.4 110.5 221.5 C111.6 221.6 112.6 221.6 113.7 221.7 C114.7 221.7 115.8 221.7 116.9 221.7 C117.9 221.7 119.0 221.7 120.0 221.7 C121.1 221.6 122.2 221.6 123.2 221.5 C124.3 221.4 125.3 221.2 126.4 221.1 C127.5 221.0 128.5 220.8 129.6 220.6 C130.7 220.5 131.7 220.2 132.8 220.0 C133.8 219.8 134.9 219.5 136.0 219.3 C137.0 219.0 138.1 218.7 139.1 218.4 C140.2 218.1 141.3 217.7 142.3 217.3 C143.4 217.0 144.4 216.6 145.5 216.2 C146.6 215.8 147.6 215.4 148.7 214.9 C149.7 214.4 150.8 214.0 151.9 213.5 C152.9 213.0 154.0 212.4 155.0 211.8 C156.1 211.2 157.2 210.7 158.2 210.0 C159.3 209.4 160.3 208.8 161.4 208.1 C162.5 207.4 163.5 206.7 164.6 205.9 C165.7 205.2 166.7 204.4 167.8 203.6 C168.8 202.8 169.9 201.9 171.0 201.1 C172.0 200.2 173.1 199.3 174.1 198.3 C175.2 197.4 176.3 196.3 177.3 195.3 C178.4 194.2 179.5 193.2 180.5 192.1 C181.5 191.0 182.4 190.0 183.3 188.9 C184.2 187.8 185.1 186.8 186.0 185.7 C186.8 184.7 187.7 183.6 188.5 182.5 C189.3 181.5 190.0 180.4 190.8 179.4 C191.5 178.3 192.3 177.2 193.0 176.2 C193.7 175.1 194.4 174.1 195.0 173.0 C195.7 171.9 196.3 170.9 197.0 169.8 C197.6 168.8 198.2 167.7 198.8 166.6 C199.5 165.6 200.0 164.5 200.6 163.5 C201.2 162.4 201.7 161.3 202.2 160.3 C202.7 159.2 203.3 158.2 203.8 157.1 C204.3 156.0 204.9 155.0 205.4 153.9 C205.9 152.8 206.4 151.8 206.9 150.7 C207.4 149.7 207.8 148.6 208.3 147.5 C208.7 146.5 209.2 145.4 209.6 144.4 C210.1 143.3 210.5 142.2 210.8 141.2 C211.2 140.1 211.5 139.1 211.7 138.0 C211.9 136.9 212.0 135.9 212.0 134.8 C212.0 133.8 211.8 132.7 211.5 131.6 C211.2 130.6 210.8 129.5 210.0 128.5 C209.3 127.4 208.2 126.3 207.2 125.6 C206.2 124.8 205.1 124.3 204.0 123.9 C203.0 123.6 201.9 123.4 200.9 123.3 C199.8 123.1 198.7 123.1 197.7 123.0 C196.6 123.0 195.6 123.0 194.5 123.0 C193.4 123.0 192.4 123.0 191.3 123.0 C190.3 123.0 189.2 123.0 188.1 123.0 C187.1 123.0 186.0 123.0 185.0 123.0 C183.9 123.0 182.8 123.0 181.8 123.0 C180.7 123.0 179.7 123.0 178.6 123.0 C177.5 123.1 176.5 123.1 175.4 123.2 Z"/></svg><span aria-hidden="true">GirlFit</span>
+		</span>
+		</span></header>
+	<main>
+		<h1>Seu plano SHAPE chegou</h1>
+		<p class="lead">Um treino de glúteo pra fazer hoje e a sua primeira semana organizada.</p>
+		<img class="b-top" src="../assets/britney.webp" width="640" height="640" alt="Britney, a treinadora do GirlFit">
+
+		<h2>Treino 1: glúteo e perna</h2>
+		<p>Escolhe onde você vai treinar.</p>
+		<div class="seg"><button type="button" data-o="academia" aria-pressed="true">Na academia</button><button type="button" data-o="casa" aria-pressed="false">Em casa</button></div>
+		<div class="card" id="treino" aria-live="polite"></div>
+		<p class="tip">Antes do primeiro exercício, faz 1 série bem leve. Descansa de 1 a 2 minutos entre as séries. O peso certo é o que deixa as 2 ou 3 últimas difíceis, sem perder o movimento.</p>
+
+		<h2>Sua semana</h2>
+		<p>Marca o que você já fez.</p>
+		<div class="card" id="semana"></div>
+
+		<h2>Na comida</h2>
+		<div class="card" style="margin-top:14px">
+			<div class="row"><div><b>Proteína em toda refeição</b><span>Ovo, frango, carne, iogurte ou feijão. Começa o prato por ela.</span></div></div>
+			<div class="row"><div><b>Exagerou? Segue o dia normal</b><span>Pular a próxima refeição costuma dar mais fome depois.</span></div></div>
+			<div class="row"><div><b>Deixa 2 ou 3 marmitas prontas</b><span>Decidir o que comer já com fome é bem mais difícil.</span></div></div>
+		</div>
+
+		<section class="sell">
+			<h2>E o treino 2? E a semana que vem?</h2>
+			<p>Este plano é igual pra todo mundo. No GirlFit, o seu é montado pro seu objetivo, sua rotina e o equipamento que você tem.</p>
+			<ul>
+				<li><b>Você abre e o treino do dia tá lá</b>São mais de 300 exercícios com animação, pra você ver como faz.</li>
+				<li><b>Aparelho ocupado? Troca na hora</b>O app te dá outro exercício no lugar.</li>
+				<li><b>A Britney te cobra por áudio</b>E tira sua dúvida de treino e de comida no chat.</li>
+				<li><b>Cardápio que cabe brigadeiro</b>Não gostou de uma refeição, troca por outra.</li>
+			</ul>
+			<a class="cta in" href="https://apps.apple.com/br/app/girlfit-treino-e-dieta/id6834893073">Montar meu plano completo</a>
+			<p class="note">Abre na App Store. Pra iPhone, com assinatura.</p>
+			<div class="prints" tabindex="0" role="region" aria-label="Telas do app">
+				<img src="../assets/loja-2.webp" width="620" height="1344" loading="lazy" alt="Treino genérico? Aqui é feito pra você">
+				<img src="../assets/loja-3.webp" width="620" height="1344" loading="lazy" alt="Mais de 300 exercícios animados">
+				<img src="../assets/loja-1.webp" width="620" height="1344" loading="lazy" alt="Bateu a preguiça? A Britney te chama">
+				<img src="../assets/loja-4.webp" width="620" height="1344" loading="lazy" alt="Dieta que proíbe tudo? Aqui cabe brigadeiro">
+			</div>
+		</section>
+		<p class="fine">Este plano é do GirlFit, pra educação e motivação. Não substitui médico, nutricionista ou profissional de educação física. Se você tem lesão, doença ou está grávida, fala com seu médico antes. Sentiu dor forte, para.</p>
+	</main>
+	<footer>
+		<a href="https://pedrogoat23.github.io/girlfit-legal/termos/">Termos de Uso</a> ·
+		<a href="https://pedrogoat23.github.io/girlfit-legal/privacidade/">Privacidade</a>
+	</footer>
+</div>
+<div class="bar"><div><a class="cta" href="https://apps.apple.com/br/app/girlfit-treino-e-dieta/id6834893073">Montar meu plano completo</a><p class="note" id="note">No app GirlFit, pra iPhone</p></div></div>
+<script>
+const T = {
+	academia: [["3 x 10","Elevação pélvica","Segura 1 segundo em cima, apertando o glúteo."],["3 x 10","Leg press","Desce até onde a lombar continua encostada."],["3 x 10","Stiff com halteres","Quadril pra trás, joelho só um pouco dobrado."],["3 x 15","Cadeira abdutora","Abre e volta devagar, sem bater o peso."],["3 x 20 s","Prancha","Barriga firme e quadril alinhado."]],
+	casa: [["3 x 15","Elevação pélvica no sofá","Costas apoiadas no sofá, 1 segundo em cima."],["3 x 12","Agachamento com mochila","Mochila com peso abraçada na frente do peito."],["3 x 10","Afundo pra trás","10 de cada perna. Segura na parede se precisar."],["3 x 15","Abdução deitada de lado","15 de cada perna, subindo sem girar o quadril."],["3 x 20 s","Prancha","Barriga firme e quadril alinhado."]]
+};
+const S = [["Dia 1: glúteo e perna","Faz o treino de cima e anota o peso que usou."],["Dia 2: caminhada curta","10 minutos depois do almoço já valem."],["Dia 3: braço, costas e abdômen","Começa pelas máquinas, são mais fáceis de aprender."],["Dia 4: descanso","A perna pode ficar dolorida. Tenta dormir 7 horas ou mais."],["Dia 5: glúteo e perna de novo","Tenta 1 repetição a mais em um exercício."],["Dia 6: cozinha","Deixa as marmitas prontas."],["Dia 7: conta os treinos","A meta era 3. Faltou um? Só não falta 2 vezes seguidas."]];
+const $ = (id) => document.getElementById(id);
+function treino(o) {
+	$("treino").innerHTML = T[o].map(([n, t, d]) => `<div class="row"><span class="n">${n}</span><div><b>${t}</b><span>${d}</span></div></div>`).join("");
+	document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.o === o));
+}
+document.querySelectorAll(".seg button").forEach((b) => b.onclick = () => treino(b.dataset.o));
+treino("academia");
+let feito = [];
+try { feito = JSON.parse(localStorage.getItem("shape") || "[]"); } catch {}
+$("semana").innerHTML = S.map(([t, d], i) => `<label class="row"><input type="checkbox" data-i="${i}" ${feito.includes(i) ? "checked" : ""}><span><b>${t}</b><span>${d}</span></span></label>`).join("");
+$("semana").onchange = () => {
+	try { localStorage.setItem("shape", JSON.stringify([...document.querySelectorAll("#semana input:checked")].map((x) => +x.dataset.i))); } catch {}
+};
+if (/Android/i.test(navigator.userAgent)) $("note").textContent = "Por enquanto o GirlFit é só pra iPhone";
+</script>
+</body>
+</html>
